@@ -1,0 +1,29 @@
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# IDE settings
+.idea/
+
+# Generated datasets and large files
+datasets/
+models/
+*.pkl
+*.joblib
+*.pt
+*.pth
+
+# OS files
+.DS_Store

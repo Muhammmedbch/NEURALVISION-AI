@@ -1,0 +1,63 @@
+[1mdiff --git a/src/image_processing/image_loader.py b/src/image_processing/image_loader.py[m
+[1mindex 7e24804..fad1604 100644[m
+[1m--- a/src/image_processing/image_loader.py[m
+[1m+++ b/src/image_processing/image_loader.py[m
+[36m@@ -4,6 +4,7 @@[m [mfrom PIL import Image[m
+ [m
+ def load_image(path):[m
+     image = Image.open(path)[m
+[32m+[m[32m    print("image color mode : ", image.mode)[m
+     image_array = np.array(image)[m
+     return image_array[m
+ [m
+[36m@@ -13,23 +14,44 @@[m [mdef inspect_image(image):[m
+     print("Minimum pixel value:", image.min())[m
+     print("Maximum pixel value:", image.max())[m
+     print("Total number of values:", image.size)[m
+[31m-    [m
+[32m+[m
+[32m+[m[32mdef get_red_channel(image):[m
+[32m+[m[32m    return image[:, :, 0][m
+[32m+[m
+[32m+[m[32mdef get_green_channel(image):[m
+[32m+[m[32m    return image[:, :, 1][m
+[32m+[m
+[32m+[m[32mdef get_blue_channel(image):[m
+[32m+[m[32m    return image[:, :, 2][m
+ [m
+ [m
+ path = "/home/raif-dev/Desktop/NeuralVision AI — Day 1/test_images/imresizer-resize-RGB-image.jpg"[m
+ image = load_image(path)[m
+[31m-print(image)[m
+[32m+[m
+[32m+[m[32mred = get_red_channel(image)[m
+[32m+[m[32mgreen = get_red_channel(image)[m
+[32m+[m[32mblue = get_red_channel(image)[m
+ [m
+ gray = ([m
+[31m-    0.299 * image[:, :, 0]+[m
+[31m-    0.587 * image[:, :, 1]+[m
+[31m-    0.114 * image[:, :, 2][m
+[32m+[m[32m    0.299 * red +[m
+[32m+[m[32m    0.587 * green +[m
+[32m+[m[32m    0.114 * blue[m
+     )[m
+ [m
+[31m-plt.imshow(gray, cmap="gray")[m
+[32m+[m[32mplt.imshow(gray, cmap = "gray")[m
+ plt.axis("off")[m
+ plt.show()[m
+ [m
+[32m+[m[32mplt.imshow(image)[m
+[32m+[m[32mplt.axis("off")[m
+[32m+[m[32mplt.show()[m
+[32m+[m
+[32m+[m[32mprint(image)[m
+[32m+[m[32minspect_image(image)[m
+[32m+[m[32mprint(gray)[m
+[32m+[m[32minspect_image(gray)[m
+[41m+[m
+[41m+[m
+ [m
+ [m
+ [m

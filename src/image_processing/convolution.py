@@ -1,7 +1,7 @@
 import numpy as np
-from image_loader_operations import load_image,convert_to_grayscale, path
+from image_loader_operations import load_image,convert_to_grayscale, path, display_image
 
-image = convert_to_grayscale(load_image(path))
+image = convert_to_grayscale(load_image(path)).astype(np.float32) / 255.0
 kernel = np.array([[1, 0, -1], [1, 0, -1], [1, 0, -1]])
 
 def convolution(image, kernel):
@@ -25,4 +25,7 @@ def convolution(image, kernel):
     return output
 
 output_matrix = convolution(image, kernel)
-print(output_matrix)
+
+print(output_matrix, output_matrix.shape)
+display_image(image, "normelized grayscale image", cmap = "gray")
+display_image(output_matrix, "convolution image", cmap="gray")

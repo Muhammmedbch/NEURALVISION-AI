@@ -3,7 +3,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from PIL import Image
 
-path = "/home/raif-dev/Desktop/NeuralVision AI — Day 1/test_images/imresizer-resize-RGB-image.jpg"
+path = "/home/raif-dev/Desktop/NeuralVision AI — Day 1/test_images/RGB-image.jpg"
 
 def load_image(path):
     image_object = Image.open(path)
@@ -79,7 +79,7 @@ def main():
 
     normalized = image.astype(np.float32) / 255.0
 
-    resized_image = resize_image(image_object, 6, 6)
+    resized_image = resize_image(image_object, 150, 150)
 
     display_image(image, "Original Image")
     display_image(gray, "Grayscale Image", cmap="gray")

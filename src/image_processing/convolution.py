@@ -2,7 +2,23 @@ import numpy as np
 from image_loader_operations import load_image,convert_to_grayscale, path, display_image
 
 image = convert_to_grayscale(load_image(path)).astype(np.float32) / 255.0
-kernel = np.array([[1, 0, -1], [1, 0, -1], [1, 0, -1]])
+kernel = np.array([
+    [1, 0, -1],
+    [1, 0, -1],
+    [1, 0, -1]
+])
+      
+sobel_y = np.array([
+    [-1, -2, -1],
+    [ 0,  0,  0],
+    [ 1,  2,  1]
+])
+
+edge_kernel = np.array([
+    [-1, 0, 1],
+    [-2, 0, 2],
+    [-1, 0, 1]
+])
 
 def convolution(image, kernel):
     image_height, image_width = image.shape
@@ -24,8 +40,15 @@ def convolution(image, kernel):
 
     return output
 
-output_matrix = convolution(image, kernel)
+feature_map = convolution(image, kernel)
+feature_map1 = convolution(image, edge_kernel)
+feature_map2 = convolution(image, sobel_y)
 
-print(output_matrix, output_matrix.shape)
+gradient_magnitude = np.sqrt(feature_map1**2 + feature_map2**2 + feature_map**2)
+
+print(feature_map, feature_map.shape)
 display_image(image, "normelized grayscale image", cmap = "gray")
-display_image(output_matrix, "convolution image", cmap="gray")
+display_image(feature_map, "convolution image", cmap="gray")
+display_image(feature_map1, "convolution image", cmap="gray")
+display_image(feature_map2, "convolution image", cmap="gray")
+display_image(gradient_magnitude, "gradient magnitude", cmap="gray")

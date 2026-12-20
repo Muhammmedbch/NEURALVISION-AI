@@ -1,7 +1,13 @@
 import numpy as np
-from image_loader_operations import load_image,convert_to_grayscale, path, display_image
 
-image = convert_to_grayscale(load_image(path)).astype(np.float32) / 255.0
+from image_loader_operations import (
+    load_image,
+    convert_to_grayscale,
+    path,
+    display_image
+)
+
+image = convert_to_grayscale(load_image(path)).astype(np.float64) / 255.0
 kernel = np.array([
     [1, 0, -1],
     [1, 0, -1],
@@ -39,16 +45,20 @@ def convolution(image, kernel):
             output[y, x] = np.sum(region * kernel)
 
     return output
+    
+def relu(feature_map):
+    return np.maximum(0, feature_map)
 
 feature_map = convolution(image, kernel)
 feature_map1 = convolution(image, edge_kernel)
 feature_map2 = convolution(image, sobel_y)
 
-gradient_magnitude = np.sqrt(feature_map1**2 + feature_map2**2 + feature_map**2)
+gradient_magnitude = np.sqrt(feature_map1**2 + feature_map2**2)
 
 print(feature_map, feature_map.shape)
 display_image(image, "normelized grayscale image", cmap = "gray")
 display_image(feature_map, "convolution image", cmap="gray")
-display_image(feature_map1, "convolution image", cmap="gray")
-display_image(feature_map2, "convolution image", cmap="gray")
-display_image(gradient_magnitude, "gradient magnitude", cmap="gray")
+display_image(relu(feature_map), "convolution image", cmap="gray")
+#display_image(feature_map1, "convolution image", cmap="gray")
+#display_image(feature_map2, "convolution image", cmap="gray")
+#display_image(gradient_magnitude, "gradient magnitude", cmap="gray")

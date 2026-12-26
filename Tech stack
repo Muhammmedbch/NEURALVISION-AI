@@ -5,7 +5,7 @@
 
 **NeuralVision AI** is a computer vision project that aims to teach and implement how computers can understand and analyze images using Machine Learning and Deep Learning.
 
-The goal is to build an intelligent system capable of recognizing objects, classifying images, detecting visual abnormalities, and identifying defects.
+The goal is to **build an intelligent system capable of `recognizing objects`, `classifying images`, `detecting visual abnormalities`, and `identifying defects`**.
 
 Instead of relying entirely on existing AI models, we will implement fundamental algorithms ourselves, understand how neural networks learn, and compare our implementations with professional Deep Learning architectures.
 
@@ -67,16 +67,18 @@ We will use different datasets depending on our learning objectives:
 - **MVTec AD:** Industrial anomaly detection and defect localization.
 
 ##  Technologies
-
 - Python
 - NumPy
 - Matplotlib
+- Pillow
 - OpenCV
 - Scikit-learn
 - PyTorch
-- Jupyter Notebook / Google Colab
+- Jupyter Notebook / Google Colab 
 - FastAPI
 - Docker
+
+* IDEs : VSCode / PyCharm / RSCode
 
 We will introduce each technology when it becomes necessary.
 
@@ -84,7 +86,7 @@ We will introduce each technology when it becomes necessary.
 
 Build a complete computer vision application that can analyze images, classify objects, detect visual defects, explain its predictions, and provide results through a professional interface.
 
-**Our philosophy: Understand → Implement → Experiment → Compare → Build.**
+**Our philosophy: Understand , Implement , Experiment , Compare , Build , Ship**
 
 ---
 
